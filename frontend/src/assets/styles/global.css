@@ -1,0 +1,257 @@
+/* 全域 CSS 變數 - 台灣文化風格色彩 */
+:root {
+  /* 主色調 - 台灣傳統色彩 */
+  --color-primary: #dc143c;        /* 中國紅 */
+  --color-primary-dark: #8b0000;   /* 深紅 */
+  --color-secondary: #d4a373;      /* 古早味米黃 */
+  --color-accent: #ffd700;         /* 金黃色 */
+  
+  /* 背景色 */
+  --color-bg-main: #f5ebe0;        /* 米白色背景 */
+  --color-bg-card: #fffef0;        /* 卡片背景 */
+  --color-bg-secondary: #fff9e6;   /* 次要背景 */
+  
+  /* 邊框色 */
+  --color-border: #8b4513;         /* 深褐色邊框 */
+  --color-border-light: #c89666;   /* 淺褐色邊框 */
+  
+  /* 文字色 */
+  --color-text-primary: #8b0000;   /* 深紅文字 */
+  --color-text-secondary: #4a2511; /* 深褐文字 */
+  --color-text-body: #333;         /* 內文文字 */
+  
+  /* 陰影 */
+  --shadow-card: 6px 6px 0 rgba(139, 69, 19, 0.3);
+  --shadow-hover: 8px 8px 0 rgba(139, 69, 19, 0.4);
+  --shadow-button: 3px 3px 0 rgba(0, 0, 0, 0.3);
+  
+  /* 間距 */
+  --spacing-xs: 8px;
+  --spacing-sm: 12px;
+  --spacing-md: 20px;
+  --spacing-lg: 30px;
+  --spacing-xl: 40px;
+  
+  /* 字體 */
+  --font-primary: 'Noto Sans TC', 'Microsoft JhengHei', sans-serif;
+  --font-title: 'Noto Serif TC', 'Microsoft JhengHei', serif;
+  
+  /* 圓角 */
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 15px;
+  
+  /* 動畫時間 */
+  --transition-fast: 0.2s;
+  --transition-normal: 0.3s;
+  --transition-slow: 0.5s;
+}
+
+/* 重置樣式 */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+/* 全域樣式 */
+html {
+  font-size: 16px;
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: var(--font-primary);
+  background: var(--color-bg-main);
+  background-image: repeating-linear-gradient(
+    45deg,
+    transparent,
+    transparent 10px,
+    rgba(255, 255, 255, 0.1) 10px,
+    rgba(255, 255, 255, 0.1) 20px
+  );
+  color: var(--color-text-body);
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  min-height: 100vh;
+}
+
+/* 標題字體 */
+h1, h2, h3, h4, h5, h6 {
+  font-family: var(--font-title);
+  color: var(--color-text-primary);
+  font-weight: 900;
+  line-height: 1.3;
+}
+
+h1 {
+  font-size: 3em;
+  letter-spacing: 5px;
+}
+
+h2 {
+  font-size: 2em;
+  letter-spacing: 3px;
+}
+
+h3 {
+  font-size: 1.5em;
+  letter-spacing: 2px;
+}
+
+/* 按鈕基礎樣式 */
+button {
+  font-family: var(--font-primary);
+  cursor: pointer;
+  border: none;
+  outline: none;
+  transition: all var(--transition-normal);
+}
+
+button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+/* 輸入框基礎樣式 */
+input, textarea {
+  font-family: var(--font-primary);
+  outline: none;
+}
+
+/* 圖片 */
+img {
+  max-width: 100%;
+  height: auto;
+  display: block;
+}
+
+/* 鏈接 */
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+/* 滾動條樣式（Webkit） */
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--color-bg-secondary);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--color-border-light);
+  border-radius: 5px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--color-border);
+}
+
+/* 通用動畫 */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes slideInLeft {
+  from {
+    opacity: 0;
+    transform: translateX(-30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes slideInRight {
+  from {
+    opacity: 0;
+    transform: translateX(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes bounce {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-10px);
+  }
+}
+
+@keyframes spin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* 響應式斷點 */
+@media (max-width: 1200px) {
+  html {
+    font-size: 15px;
+  }
+}
+
+@media (max-width: 768px) {
+  html {
+    font-size: 14px;
+  }
+  
+  h1 {
+    font-size: 2.5em;
+    letter-spacing: 3px;
+  }
+}
+
+@media (max-width: 480px) {
+  html {
+    font-size: 13px;
+  }
+  
+  h1 {
+    font-size: 2em;
+    letter-spacing: 2px;
+  }
+}
+
+/* 通用工具類 */
+.container {
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: 0 var(--spacing-md);
+}
+
+.text-center {
+  text-align: center;
+}
+
+.fade-in {
+  animation: fadeIn 0.6s ease-out;
+}
+
+.slide-in-left {
+  animation: slideInLeft 0.6s ease-out;
+}
+
+.slide-in-right {
+  animation: slideInRight 0.6s ease-out;
+}
