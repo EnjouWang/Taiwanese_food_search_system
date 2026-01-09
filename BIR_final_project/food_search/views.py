@@ -4,8 +4,14 @@ from django.views.decorators.http import require_http_methods
 from .models import Dish
 from .utils.search_engine import SearchEngine
 from PIL import Image
+from deep_translator import GoogleTranslator
+from googletrans import Translator
 import time
 import random
+import asyncio
+
+SEARCH_THRESHOLD = 0.6  # 相似度門檻值
+IMG_SEARCH_THRESHOLD = 0.75  # 以圖搜圖的門檻值
 
 def get_image_url(request, image_path):
     if not image_path:
@@ -30,9 +36,34 @@ def search_view(request):
     
     try:
         engine = SearchEngine.get_instance()
+
+        # translated_query = query_text
+        # try:
+        #     # target='en' 表示目標是英文
+        #     # translator = GoogleTranslator(source='auto', target='en')
+        #     translated_query = translator.translate(query_text, src='zh-tw', dest='en')
+        #     print(f"使用者輸入: {query_text} -> 翻譯後: {translated_query}")
+        # except Exception as e:
+        #     print(f"翻譯失敗，使用原始文字搜尋: {e}")
+
+        try:
+            # 1. 定義一個非同步的 helper function
+            async def do_translate(text):
+                async with Translator() as translator:
+                    result = await translator.translate(text, src='zh-tw', dest='en')
+                    return result.text
+
+            # 2. 使用 asyncio.run() 來執行它
+            # 注意：這會建立一個新的 event loop，可能會有效能開銷
+            translated_query = asyncio.run(do_translate(query_text))
+            print(f"翻譯成功: {query_text} -> {translated_query}")
+            
+        except Exception as e:
+            print(f"翻譯失敗: {e}")
+            translated_query = query_text
         
         start_time = time.time()
-        result_ids = engine.search(query_text, model_key=model_choice, top_k=10)
+        result_ids = engine.search(translated_query, model_key=model_choice, threshold=SEARCH_THRESHOLD, top_k=10)
         search_time = time.time() - start_time
         
         # 獲取結果
@@ -45,8 +76,9 @@ def search_view(request):
                 dish = dishes_dict[rid]
                 results.append({
                     'id': dish.id,
-                    'name': dish.title,
-                    'description': dish.description,
+                    'name': dish.title_zh,
+                    'name_en': dish.title_en,    # (選項) 也可顯示英文
+                    'description': dish.description_zh,
                     'image': get_image_url(request, dish.image_path),
                 })
         
@@ -76,7 +108,7 @@ def image_search_view(request):
         img = Image.open(uploaded_file)
         
         start_time = time.time()
-        result_ids = engine.search_by_image(img, model_key=model_choice, top_k=10)
+        result_ids = engine.search_by_image(img, model_key=model_choice, threshold=IMG_SEARCH_THRESHOLD, top_k=10)
         search_time = time.time() - start_time
         
         # 獲取結果
@@ -89,8 +121,9 @@ def image_search_view(request):
                 dish = dishes_dict[rid]
                 results.append({
                     'id': dish.id,
-                    'name': dish.title,
-                    'description': dish.description,
+                    'name': dish.title_zh,
+                    'name_en': dish.title_en,    # (選項) 也可顯示英文
+                    'description': dish.description_zh,
                     'image': get_image_url(request, dish.image_path),
                 })
         
@@ -117,8 +150,9 @@ def random_dish_view(request):
         
         return JsonResponse({
             'id': dish.id,
-            'name': dish.title,
-            'description': dish.description,
+            'name': dish.title_zh,
+            'name_en': dish.title_en,    # (選項) 也可顯示英文
+            'description': dish.description_zh,
             'image': get_image_url(request, dish.image_path),
         })
         

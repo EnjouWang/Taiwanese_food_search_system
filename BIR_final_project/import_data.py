@@ -1,5 +1,5 @@
 """
-將 dataset_metadata.json 依照 models.py 定義的結構匯入到 Django 的資料庫中。
+將 dataset_vlm_sampled.json 依照 models.py 定義的結構匯入到 Django 的資料庫中。
 """
 import os
 import json
@@ -13,7 +13,7 @@ django.setup()
 
 from food_search.models import Dish
 
-METADATA_FILE = Path("dataset_metadata.json")
+METADATA_FILE = Path("labeling_data/dataset_vlm_sampled.json")
 
 def import_metadata():
     if not METADATA_FILE.exists():
@@ -35,10 +35,14 @@ def import_metadata():
     for item in data:
         dish = Dish(
             id=item['id'],
-            title=item['title'],
-            description=item['description'],
-            image_path=item['file_path'], # 例如 "static/dataset_images/dish_0001.jpg"
-            original_path=item.get('original_path', '')
+            # 寫入雙語欄位
+            title_en=item['title_en'],
+            title_zh=item['title_zh'],
+            description_en=item['description_en'],
+            description_zh=item['description_zh'],
+            # 路徑
+            image_path=item['image_path'],
+            original_path=item['original_path']
         )
         dishes_to_create.append(dish)
 
