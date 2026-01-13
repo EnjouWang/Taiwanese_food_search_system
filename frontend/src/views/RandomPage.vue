@@ -35,10 +35,10 @@
           </div>
           
           <button 
-            class="detail-btn"
-            @click="showDetail = true"
+            class="store-btn"
+            @click="showStoreLocation = true"
           >
-            查看詳情
+            📍 搜尋店家
           </button>
         </div>
       </transition>
@@ -51,34 +51,35 @@
     </div>
 
     <!-- 詳情彈窗 -->
-    <SnackDetailModal
-      v-if="showDetail && randomDish"
+    <StoreLocationModal
+      v-if="showStoreLocation && randomDish"
       :snack="randomDish"
-      @close="showDetail = false"
+      @close="showStoreLocation = false"
     />
   </div>
 </template>
 
 <script>
-import SnackDetailModal from '../components/SnackDetailModal.vue'
+import StoreLocationModal from '../components/StoreLocationModal.vue'
 import api from '../services/api'
 
 export default {
   name: 'RandomPage',
   components: {
-    SnackDetailModal
+    StoreLocationModal
   },
   data() {
     return {
       randomDish: null,
       isSpinning: false,
-      showDetail: false
+      showStoreLocation: false
     }
   },
   methods: {
     async drawRandom() {
       this.isSpinning = true
       this.randomDish = null
+      this.showStoreLocation = false
       
       try {
         // 模擬抽籤動畫延遲
@@ -243,46 +244,21 @@ export default {
   margin-bottom: var(--spacing-md);
 }
 
-.result-tags {
-  display: flex;
-  flex-wrap: wrap;
-  gap: var(--spacing-xs);
-  margin-bottom: var(--spacing-md);
-}
-
-.tag {
-  background: var(--color-primary);
-  color: var(--color-accent);
-  padding: 6px 14px;
-  border-radius: 20px;
-  font-size: 0.9em;
-  font-weight: 700;
-  border: 2px solid var(--color-primary-dark);
-}
-
-.result-region {
-  font-size: 1.1em;
-  color: var(--color-text-secondary);
-  font-weight: 600;
-  text-align: center;
-  padding-top: var(--spacing-md);
-  border-top: 2px dashed var(--color-border-light);
-}
-
-.detail-btn {
+.store-btn {
   width: 100%;
-  background: var(--color-secondary);
-  color: var(--color-text-primary);
+  background: linear-gradient(135deg, var(--color-primary) 0%, var(--color-primary-dark) 100%);
+  color: var(--color-accent);
   border: 3px solid var(--color-border);
   padding: var(--spacing-md);
-  font-size: 1.1em;
+  font-size: 1.2em;
   font-weight: 700;
   cursor: pointer;
   transition: all var(--transition-normal);
+  border-radius: 0;
 }
 
-.detail-btn:hover {
-  background: var(--color-accent);
+.store-btn:hover {
+  background: var(--color-primary-dark);
   transform: translateY(-2px);
 }
 

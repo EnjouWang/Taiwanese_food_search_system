@@ -9,6 +9,7 @@ from googletrans import Translator
 import time
 import random
 import asyncio
+import urllib.parse
 
 SEARCH_THRESHOLD = 0.6  # 相似度門檻值
 IMG_SEARCH_THRESHOLD = 0.75  # 以圖搜圖的門檻值
@@ -74,12 +75,19 @@ def search_view(request):
         for rid in result_ids:
             if rid in dishes_dict:
                 dish = dishes_dict[rid]
+
+                # 產生 Google Map 連結
+                map_query = f"{dish.title_zh} 台南"
+                encoded_query = urllib.parse.quote(map_query)
+                google_map_url = f"https://www.google.com/maps/search/?api=1&query={encoded_query}&ll=22.9908,120.2133&z=14"
+
                 results.append({
                     'id': dish.id,
                     'name': dish.title_zh,
                     'name_en': dish.title_en,    # (選項) 也可顯示英文
                     'description': dish.description_zh,
                     'image': get_image_url(request, dish.image_path),
+                    'map_url': google_map_url,
                 })
         
         return JsonResponse({
@@ -119,12 +127,19 @@ def image_search_view(request):
         for rid in result_ids:
             if rid in dishes_dict:
                 dish = dishes_dict[rid]
+
+                # 產生 Google Map 連結
+                map_query = f"{dish.title_zh} 台南"
+                encoded_query = urllib.parse.quote(map_query)
+                google_map_url = f"https://www.google.com/maps/search/?api=1&query={encoded_query}&ll=22.9908,120.2133&z=14"
+
                 results.append({
                     'id': dish.id,
                     'name': dish.title_zh,
                     'name_en': dish.title_en,    # (選項) 也可顯示英文
                     'description': dish.description_zh,
                     'image': get_image_url(request, dish.image_path),
+                    'map_url': google_map_url,
                 })
         
         return JsonResponse({

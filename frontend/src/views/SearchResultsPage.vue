@@ -32,8 +32,8 @@
       @card-click="handleCardClick"
     />
 
-    <!-- 小吃詳情彈窗 -->
-    <SnackDetailModal
+    <!-- 店家位置彈窗（取代原本的詳情彈窗） -->
+    <StoreLocationModal
       v-if="selectedSnack"
       :snack="selectedSnack"
       @close="selectedSnack = null"
@@ -44,7 +44,7 @@
 <script>
 import SearchBar from '../components/SearchBar.vue'
 import ResultsGrid from '../components/ResultsGrid.vue'
-import SnackDetailModal from '../components/SnackDetailModal.vue'
+import StoreLocationModal from '../components/StoreLocationModal.vue'
 import api, { AVAILABLE_MODELS } from '../services/api'
 
 export default {
@@ -52,7 +52,7 @@ export default {
   components: {
     SearchBar,
     ResultsGrid,
-    SnackDetailModal
+    StoreLocationModal
   },
   data() {
     return {
@@ -165,7 +165,7 @@ export default {
     },
     
     handleCardClick(snack) {
-      console.log('SearchResultsPage 收到卡片點擊:', snack)
+      console.log('準備開啟店家位置:', snack)
       // 檢查是否誤收到事件物件
       if (snack instanceof Event) {
         console.error('錯誤：收到的是事件物件')
