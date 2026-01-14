@@ -6,7 +6,6 @@ from .models import Dish
 from .utils.search_engine import SearchEngine
 from .utils.query_processor import QueryProcessor
 from PIL import Image
-from deep_translator import GoogleTranslator
 from googletrans import Translator
 import time
 import random
