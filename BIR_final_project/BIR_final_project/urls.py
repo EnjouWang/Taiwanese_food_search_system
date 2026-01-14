@@ -15,19 +15,33 @@ Including another URLconf
     2. Add a URL to urlpatterns:  path('blog/', include('blog.urls'))
 """
 from django.contrib import admin
-from django.urls import path, include
+from django.urls import path, include, re_path
+from django.views.generic import TemplateView
 from django.conf import settings
 from django.conf.urls.static import static
 from food_search import views
 
+# 開發模式
+# urlpatterns = [
+#     path('admin/', admin.site.urls),
+#     path('', views.index_view, name='index'),
+#     path('api/', include('food_search.urls')),
+# ]
+
+# if settings.DEBUG:
+#     urlpatterns += static(settings.STATIC_URL, document_root=settings.STATICFILES_DIRS[0])
+#     # 如果您後來改成用 media (上傳檔案)，也要加上這一行，目前的 setup 主要是讀取 static
+#     urlpatterns += static(settings.MEDIA_URL, document_root=settings.MEDIA_ROOT)
+
 urlpatterns = [
     path('admin/', admin.site.urls),
-    path('', views.index_view, name='index'),
     path('api/', include('food_search.urls')),
+    path('', TemplateView.as_view(template_name='index.html'), name='home'),
 ]
 
-# 讓 Django 在開發模式下能找到圖片
+urlpatterns += [
+    re_path(r'^(?!admin|api|static|media).*$', TemplateView.as_view(template_name='index.html')),
+]
+
 if settings.DEBUG:
-    urlpatterns += static(settings.STATIC_URL, document_root=settings.STATICFILES_DIRS[0])
-    # 如果您後來改成用 media (上傳檔案)，也要加上這一行，目前的 setup 主要是讀取 static
     urlpatterns += static(settings.MEDIA_URL, document_root=settings.MEDIA_ROOT)

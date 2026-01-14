@@ -1,7 +1,7 @@
 import axios from 'axios'
 
 // API 基礎 URL（根據你的 Django 設定調整）
-const API_BASE_URL = process.env.VUE_APP_API_URL || 'http://localhost:8000'
+const API_BASE_URL = process.env.VUE_APP_API_URL || (process.env.NODE_ENV === 'production' ? '' : 'http://localhost:8000')
 
 // 創建 axios 實例
 const apiClient = axios.create({
